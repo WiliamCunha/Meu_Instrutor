@@ -1,49 +1,106 @@
-package com.example.myapplication
+package com.example.myapplication.ui
 
+import ClienteViewModelFactory
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.example.myapplication.data.local.database.AppDatabase
-import com.example.myapplication.data.local.database.SeedDatabase
-import com.example.myapplication.data.repository.ProcessoCNHRepository
-import com.example.myapplication.ui.screen.EscolhaInstrutorScreen
-import com.example.myapplication.ui.theme.MyApplicationTheme
-import com.example.myapplication.ui.viewmodel.ProcessoCNHViewModel
-import com.example.myapplication.ui.navigation.AppNavGraph
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.rememberNavController
-
-import com.example.myapplication.ui.viewmodel.ProcessoCNHViewModelFactory
-
+import com.example.myapplication.data.local.database.AppDatabase
+import com.example.myapplication.data.repository.*
+import com.example.myapplication.ui.navigation.AppNavGraph
+import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.ui.viewmodel.*
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val database = AppDatabase.getDatabase(applicationContext)
+        val database = AppDatabase.getDatabase(this)
 
-        val repository = ProcessoCNHRepository(
-            instrutorDao = database.instrutorDao(),
-            processoCNHDao = database.processoCNHDao()
-        )
+        /* =========================
+           📦 REPOSITÓRIOS
+           ========================= */
 
-        val factory = ProcessoCNHViewModelFactory(repository)
+        val clienteRepository =
+            ClienteRepository(database.clienteDao())
 
-        setContent {
-            val navController = rememberNavController()
-            val viewModel: ProcessoCNHViewModel =
-                viewModel(factory = factory)
-
-            AppNavGraph(
-                navController = navController,
-                viewModel = viewModel
+        val auditoriaClienteRepository =
+            AuditoriaClienteRepository(
+                dao = database.auditoriaClienteDao()
             )
+
+        val auditoriaProcessoRepository =
+            AuditoriaProcessoRepository(
+                database.auditoriaProcessoCNHDao()
+            )
+
+        val configuracaoSessaoRepository =
+            ConfiguracaoSessaoRepository(
+                dao = database.configuracaoSessaoDao()
+            )
+
+        val processoCNHRepository =
+            ProcessoCNHRepository(
+                database.processoCNHDao()
+            )
+
+        // 🔐 Validador GLOBAL de CPF e E-mail
+        val cpfEmailValidatorRepository =
+            CpfEmailValidatorRepository(
+                clienteDao = database.clienteDao(),
+                instrutorDao = database.instrutorDao(),
+                usuarioDao = database.usuarioDao()
+            )
+
+        /* =========================
+           🧠 VIEWMODELS
+           ========================= */
+
+        val clienteViewModel: ClienteViewModel =
+            ViewModelProvider(
+                this,
+                ClienteViewModelFactory(
+                    clienteRepository = clienteRepository,
+                    auditoriaRepository = auditoriaClienteRepository,
+                    processoCNHRepository = processoCNHRepository,
+                    cpfEmailValidator = cpfEmailValidatorRepository
+                )
+            )[ClienteViewModel::class.java]
+
+        /*
+        val auditoriaSegurancaViewModel =
+            ViewModelProvider(
+                this,
+                AuditoriaSegurancaViewModelFactory(
+                    auditoriaProcessoRepository
+                )
+            )[AuditoriaSegurancaViewModel::class.java]
+
+        val configuracaoSessaoViewModel =
+            ViewModelProvider(
+                this,
+                ConfiguracaoSessaoViewModelFactory(
+                    configuracaoSessaoRepository
+                )
+            )[ConfiguracaoSessaoViewModel::class.java]
+        */
+
+        /* =========================
+           🎨 UI
+           ========================= */
+        setContent {
+            MyApplicationTheme {
+                val navController = rememberNavController()
+
+                AppNavGraph(
+                    navController = navController,
+                    clienteViewModel = clienteViewModel
+                    // auditoriaSegurancaViewModel = auditoriaSegurancaViewModel,
+                    // configuracaoSessaoViewModel = configuracaoSessaoViewModel
+                )
+            }
         }
     }
 }
-

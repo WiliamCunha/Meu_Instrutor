@@ -9,19 +9,14 @@ import androidx.room.PrimaryKey
  */
 @Entity(tableName = "processo_cnh")
 data class ProcessoCNHEntity(
-
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-
     val clienteId: Long,
     val instrutorId: Long,
-
     val tipoProcesso: TipoProcessoCNH,
-
-    val status: StatusProcessoCNH = StatusProcessoCNH.EM_ANDAMENTO,
-
     val categoriaAtual: String?,
     val categoriaDesejada: String?,
-
+    val status: StatusProcessoCNH,
+    val etapa: EtapaProcessoCNH = EtapaProcessoCNH.CRIADO,
     val dataCriacao: Long = System.currentTimeMillis()
 )

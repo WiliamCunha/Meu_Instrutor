@@ -1,11 +1,22 @@
 package com.example.myapplication.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "instrutores")
+/**
+ * 📌 Representa um instrutor no banco local (Room)
+ * - email e cpf são únicos
+ * - id é gerado automaticamente
+ */
+@Entity(
+    tableName = "instrutores",
+    indices = [
+        Index(value = ["cpf"], unique = true),
+        Index(value = ["email"], unique = true)
+    ]
+)
 data class InstrutorEntity(
-
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
 
@@ -13,7 +24,7 @@ data class InstrutorEntity(
 
     val cpf: String,
 
-    val credencialDetran: String,
+    val email: String,
 
-    val ativo: Boolean = true
+    val telefone: String
 )

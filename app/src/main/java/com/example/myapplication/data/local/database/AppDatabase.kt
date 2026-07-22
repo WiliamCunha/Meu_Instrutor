@@ -5,54 +5,88 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.example.myapplication.data.local.dao.ClienteDao
-import com.example.myapplication.data.local.dao.InstrutorDao
-import com.example.myapplication.data.local.dao.ProcessoCNHDao
-import com.example.myapplication.data.local.dao.UsuarioDao
-import com.example.myapplication.data.local.entity.ClienteEntity
-import com.example.myapplication.data.local.entity.InstrutorEntity
-import com.example.myapplication.data.local.entity.ProcessoCNHEntity
-import com.example.myapplication.data.local.entity.UsuarioEntity
-import com.example.myapplication.data.local.database.StatusProcessoCNHConverter
-
+import com.example.myapplication.data.local.dao.*
+import com.example.myapplication.data.local.database.converter.*
+import com.example.myapplication.data.local.entity.*
 
 @Database(
     entities = [
+        // 👤 Usuários
         UsuarioEntity::class,
+
+        // 👥 Domínio principal
         ClienteEntity::class,
         InstrutorEntity::class,
-        ProcessoCNHEntity::class
+        ProcessoCNHEntity::class,
+
+        // 📋 Auditorias
+        AuditoriaClienteEntity::class,
+        AuditoriaInstrutorEntity::class,
+        AuditoriaProcessoCNHEntity::class,
+        AuditoriaSegurancaEntity::class,
+        AuditoriaAutenticacaoEntity::class,
+
+        // ⏱️ Configuração de sessão (NOVO)
+        ConfiguracaoSessaoEntity::class
     ],
-    version = 3,
+    version = 2, // 🔴 AUMENTAR SEMPRE QUE ADICIONAR ENTIDADE
     exportSchema = false
 )
 @TypeConverters(
-    TipoProcessoCNHConverter::class,
-    StatusProcessoCNHConverter::class
-)
+    // 🕒 Datas
+    LocalDateTimeConverter::class,
 
+    // 🚗 Processo CNH
+    EtapaProcessoCNHConverter::class,
+    StatusProcessoCNHConverter::class,
+    TipoProcessoCNHConverter::class,
+
+    // 📋 Auditoria
+    AuditoriaAcaoConverter::class,
+
+    // 👤 Perfil do usuário
+    PerfilUsuarioConverter::class
+)
 abstract class AppDatabase : RoomDatabase() {
 
+    // 👤 Usuários
     abstract fun usuarioDao(): UsuarioDao
+
+    // 👥 Domínio principal
     abstract fun clienteDao(): ClienteDao
     abstract fun instrutorDao(): InstrutorDao
     abstract fun processoCNHDao(): ProcessoCNHDao
 
-    companion object {
+    // 📋 Auditorias
+    abstract fun auditoriaClienteDao(): AuditoriaClienteDao
+    abstract fun auditoriaInstrutorDao(): AuditoriaInstrutorDao
+    abstract fun auditoriaProcessoCNHDao(): AuditoriaProcessoCNHDao
+    abstract fun auditoriaSegurancaDao(): AuditoriaSegurancaDao
+    abstract fun auditoriaAutenticacaoDao(): AuditoriaAutenticacaoDao
 
+    // ⏱️ Configuração de sessão (NOVO)
+    abstract fun configuracaoSessaoDao(): ConfiguracaoSessaoDao
+
+
+
+    companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
-        fun getDatabase(context: Context): AppDatabase =
-            INSTANCE ?: synchronized(this) {
-                Room.databaseBuilder(
+        fun getDatabase(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "meu_instrutor_db"
+                    "meu_instrutor"
                 )
+                    // ⚠️ DEV ONLY
                     .fallbackToDestructiveMigration()
                     .build()
-                    .also { INSTANCE = it }
+
+                INSTANCE = instance
+                instance
             }
+        }
     }
 }
