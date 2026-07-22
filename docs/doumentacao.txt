@@ -1,0 +1,738 @@
+# 📘 Documentação do Sistema de Informação
+
+## **App Meu Instrutor**
+
+---
+
+> **Status documental:** fonte historica de visao e requisitos planejados. O aplicativo e um prototipo em desenvolvimento, nao homologado para producao e sem autorizacao para uso de dados pessoais reais.
+>
+> As afirmacoes deste documento sobre aulas, avaliacoes, relatorios, integracao remota, seguranca, auditoria e uso institucional nao comprovam implementacao. O estado de cada capacidade esta consolidado em `docs/documentacao-funcional-original.md` e no backlog `docs/todo-desenvolvimento.md`.
+
+---
+
+## 1. Visão Geral do Sistema
+
+### 1.1 Nome do Sistema
+
+**App Meu Instrutor**
+
+### 1.2 Finalidade
+
+O App Meu Instrutor é um sistema de informação desenvolvido para apoiar a gestão, controle e acompanhamento de instrutores, alunos, aulas, avaliações e processos administrativos relacionados à formação, capacitação e fiscalização instrucional. O sistema visa centralizar informações, automatizar rotinas, garantir rastreabilidade, segurança e confiabilidade dos dados.
+
+### 1.3 Público-Alvo
+
+* Instrutores
+* Alunos
+* Gestores/Administradores
+* Órgãos fiscalizadores
+* Setores administrativos
+
+### 1.4 Escopo do Sistema
+
+O sistema contempla:
+
+* Cadastro e gerenciamento de usuários
+* Gestão de instrutores
+* Controle de aulas e atividades
+* Registro de avaliações e desempenho
+* Auditoria e rastreabilidade de ações
+* Relatórios gerenciais e operacionais
+* Integração com banco de dados local e remoto
+
+---
+
+## 2. Objetivos
+
+### 2.1 Objetivo Geral
+
+Fornecer uma plataforma digital robusta, segura e eficiente para o gerenciamento completo do processo instrucional.
+
+### 2.2 Objetivos Específicos
+
+* Automatizar processos manuais
+* Reduzir erros operacionais
+* Garantir integridade e segurança das informações
+* Fornecer dados confiáveis para tomada de decisão
+* Facilitar auditorias e fiscalizações
+
+---
+
+## 3. Stakeholders
+
+* Usuários finais (instrutores e alunos)
+* Administradores do sistema
+* Desenvolvedores
+* Analistas de sistemas
+* Gestores institucionais
+
+---
+
+## 4. Requisitos do Sistema
+
+### 4.1 Requisitos Funcionais
+
+* RF01 – Autenticação de usuários
+* RF02 – Cadastro, edição e exclusão de instrutores
+* RF03 – Cadastro e gestão de alunos
+* RF04 – Registro de aulas
+* RF05 – Controle de frequência
+* RF06 – Registro de avaliações
+* RF07 – Geração de relatórios
+* RF08 – Auditoria de acessos e ações
+
+### 4.2 Requisitos Não Funcionais
+
+* RNF01 – Segurança da informação
+* RNF02 – Desempenho adequado em dispositivos móveis
+* RNF03 – Usabilidade
+* RNF04 – Escalabilidade
+* RNF05 – Disponibilidade
+
+---
+
+## 5. Regras de Negócio
+
+* Um instrutor só pode registrar aulas se estiver ativo
+* Alunos inativos não podem ser avaliados
+* Toda alteração crítica deve ser auditada
+* Registros excluídos devem manter histórico lógico
+
+---
+
+## 6. Arquitetura do Sistema
+
+### 6.1 Visão Geral
+
+O sistema segue a arquitetura **Clean Architecture**, separando responsabilidades em camadas:
+
+* UI (Interface do Usuário)
+* ViewModel
+* Domain
+* Data
+
+### 6.2 Tecnologias Utilizadas
+
+* Linguagem: Kotlin
+* Plataforma: Android
+* Banco de Dados Local: Room (SQLite)
+* Persistência Assíncrona: Coroutines / Flow
+* Arquitetura: MVVM + Clean Architecture
+
+---
+
+## 7. Modelagem de Dados
+
+### 7.1 Principais Entidades
+
+* Usuário
+* Instrutor
+* Aluno
+* Aula
+* Avaliação
+* Auditoria
+
+### 7.2 Integridade e Relacionamentos
+
+* Um instrutor pode ministrar várias aulas
+* Uma aula pode conter vários alunos
+* Cada ação relevante gera um registro de auditoria
+
+---
+
+## 8. Segurança da Informação
+
+### 8.1 Autenticação e Autorização
+
+* Controle de acesso por perfil
+* Senhas criptografadas
+* Sessões controladas
+
+### 8.2 Auditoria
+
+* Registro de login/logout
+* Registro de alterações críticas
+* Rastreabilidade completa
+
+---
+
+## 9. Interface do Usuário (UI/UX)
+
+* Layout responsivo
+* Uso de Material Design 3
+* Navegação simples e intuitiva
+* Feedback visual para ações do usuário
+
+---
+
+## 10. Relatórios
+
+* Relatório de instrutores
+* Relatório de aulas
+* Relatório de desempenho
+* Relatório de auditoria
+
+---
+
+## 11. Testes
+
+### 11.1 Tipos de Testes
+
+* Testes unitários
+* Testes de integração
+* Testes de usabilidade
+
+### 11.2 Critérios de Aceitação
+
+* Funcionalidades conforme requisitos
+* Ausência de falhas críticas
+* Performance aceitável
+
+---
+
+## 12. Implantação
+
+* Build via Android Studio
+* Distribuição interna ou Play Store
+* Versionamento semântico
+
+---
+
+## 13. Manutenção e Evolução
+
+* Correção de bugs
+* Atualizações de segurança
+* Inclusão de novos módulos
+
+---
+
+## 14. Glossário
+
+* **Instrutor**: usuário responsável por ministrar aulas
+* **Auditoria**: registro de ações do sistema
+* **RF**: Requisito Funcional
+* **RNF**: Requisito Não Funcional
+
+---
+
+## 15. Conformidade com Padrões da Administração Pública (TJ / Órgãos Públicos)
+
+### 15.1 Aderência a Normas e Boas Práticas
+
+O **App Meu Instrutor** foi concebido observando princípios e diretrizes aplicáveis a sistemas de informação no âmbito da Administração Pública, especialmente:
+
+* Legalidade, impessoalidade, moralidade, publicidade e eficiência (Art. 37 da CF)
+* Governança de TIC
+* Gestão por processos
+* Transparência e rastreabilidade
+* Segurança da informação
+
+### 15.2 Adequação à LGPD (Lei nº 13.709/2018)
+
+O sistema contempla mecanismos para proteção de dados pessoais, incluindo:
+
+* Coleta mínima de dados (princípio da necessidade)
+* Finalidade explícita no tratamento das informações
+* Controle de acesso por perfil
+* Registro de operações sobre dados pessoais (auditoria)
+* Possibilidade de anonimização e retenção controlada
+
+### 15.3 Classificação da Informação
+
+As informações tratadas pelo sistema podem ser classificadas como:
+
+* Dados cadastrais
+* Dados funcionais
+* Dados operacionais
+* Dados sensíveis (quando aplicável)
+
+O acesso é restrito conforme perfil e atribuições institucionais.
+
+---
+
+## 16. Governança, Controle e Auditoria
+
+### 16.1 Auditoria de Sistema
+
+O sistema mantém registros automáticos de:
+
+* Autenticação e encerramento de sessões
+* Inclusão, alteração e exclusão de dados críticos
+* Tentativas de acesso indevido
+
+Esses registros garantem rastreabilidade completa para fins de controle interno, corregedoria e auditorias externas.
+
+### 16.2 Controle Interno
+
+O App Meu Instrutor pode ser utilizado como ferramenta de apoio ao controle interno, permitindo:
+
+* Verificação de conformidade de processos
+* Identificação de inconsistências
+* Apoio à tomada de decisão administrativa
+
+---
+
+## 17. Padronização Técnica e Documental
+
+### 17.1 Padrões de Desenvolvimento
+
+* Arquitetura em camadas
+* Separação de responsabilidades
+* Código legível, testável e documentado
+* Versionamento semântico
+
+### 17.2 Padronização de Documentos
+
+Esta documentação atende aos padrões geralmente exigidos em:
+
+* Projetos institucionais de TI
+* Relatórios técnicos
+* Processos de contratação ou desenvolvimento interno
+* Fiscalizações e prestações de contas
+
+---
+
+## 18. Riscos e Mitigações
+
+| Risco                      | Impacto | Mitigação                      |
+| -------------------------- | ------- | ------------------------------ |
+| Acesso indevido            | Alto    | Controle de perfil e auditoria |
+| Perda de dados             | Alto    | Persistência segura e backups  |
+| Falha operacional          | Médio   | Testes e monitoramento         |
+| Uso indevido da informação | Alto    | LGPD e controle de acesso      |
+
+---
+
+## 19. Sustentação e Continuidade do Serviço
+
+* Código organizado e documentado
+* Facilidade de manutenção evolutiva
+* Possibilidade de integração com outros sistemas institucionais
+* Preparação para escalabilidade
+
+---
+
+## 20. Considerações Finais
+
+A presente documentação posiciona o **App Meu Instrutor** como um **Sistema de Informação Institucional**, alinhado às exigências técnicas, legais e administrativas normalmente adotadas por Tribunais de Justiça e demais órgãos públicos.
+
+O sistema está apto a ser utilizado em ambientes formais, com foco em confiabilidade, segurança, transparência e governança, estando preparado para auditorias, evoluções e integração futura com ecossistemas corporativos.
+
+---
+
+---
+
+## 21. Diagramas UML (Padrão Institucional)
+
+Os diagramas UML apresentados a seguir seguem o padrão utilizado em projetos de sistemas de informação no âmbito de Tribunais de Justiça e órgãos públicos, servindo como base para entendimento funcional, técnico e para auditorias.
+
+---
+
+### 21.1 Diagrama de Casos de Uso
+
+**Atores:**
+
+* Administrador
+* Instrutor
+* Aluno
+* Auditor
+
+**Casos de Uso Principais:**
+
+* Autenticar Usuário
+* Gerenciar Usuários
+* Gerenciar Instrutores
+* Gerenciar Alunos
+* Registrar Aula
+* Controlar Frequência
+* Registrar Avaliação
+* Consultar Relatórios
+* Realizar Auditoria
+
+**Relacionamentos:**
+
+* Administrador: acesso total aos cadastros, relatórios e auditoria
+* Instrutor: registro de aulas, frequência e avaliações
+* Aluno: consulta de informações próprias
+* Auditor: acesso somente leitura aos registros de auditoria
+
+---
+
+### 21.2 Diagrama de Classes (Visão Lógica)
+
+**Principais Classes:**
+
+* Usuario
+
+  * id
+  * nome
+  * email
+  * perfil
+  * status
+
+* Instrutor (herda de Usuario)
+
+  * matricula
+  * especialidade
+
+* Aluno
+
+  * id
+  * nome
+  * situacao
+
+* Aula
+
+  * id
+  * data
+  * cargaHoraria
+  * instrutorId
+
+* Avaliacao
+
+  * id
+  * nota
+  * data
+  * alunoId
+  * aulaId
+
+* Auditoria
+
+  * id
+  * dataHora
+  * usuarioId
+  * acao
+
+**Relacionamentos:**
+
+* Usuario 1..1 → 0..* Auditoria
+* Instrutor 1..1 → 0..* Aula
+* Aula 1..* → 0..* Aluno
+* Aula 1..* → 0..* Avaliacao
+
+---
+
+### 21.3 Diagrama de Sequência (Registro de Aula)
+
+**Fluxo Simplificado:**
+
+1. Instrutor realiza login
+2. Sistema valida credenciais
+3. Instrutor seleciona opção "Registrar Aula"
+4. Sistema valida situação do instrutor
+5. Aula é registrada no banco de dados
+6. Sistema gera log de auditoria
+7. Confirmação é apresentada ao usuário
+
+---
+
+### 21.4 Diagrama de Atividades (Processo de Avaliação)
+
+**Fluxo:**
+
+* Início
+* Instrutor seleciona aula
+* Sistema verifica alunos ativos
+* Instrutor registra avaliação
+* Sistema valida dados
+* Sistema grava avaliação
+* Sistema registra auditoria
+* Fim
+
+---
+
+### 21.5 Diagrama de Componentes
+
+**Componentes Principais:**
+
+* Camada UI (Compose / Activities)
+* ViewModel
+* Camada Domain (UseCases / Validators)
+* Camada Data (Repositories / DAO / Room)
+* Banco de Dados Local
+
+A comunicação ocorre de forma unidirecional, respeitando os princípios da Clean Architecture.
+
+---
+
+### 21.6 Diagrama de Implantação
+
+**Ambiente:**
+
+* Dispositivo Android
+* Sistema Operacional Android
+* Aplicação App Meu Instrutor
+* Banco de Dados Local (SQLite)
+
+Opcionalmente, o sistema pode ser integrado a serviços remotos institucionais.
+
+---
+
+---
+
+## 22. Documentação Técnica para Desenvolvedores
+
+Esta seção destina-se a desenvolvedores, analistas de sistemas e equipes de manutenção responsáveis pela evolução do **App Meu Instrutor**.
+
+---
+
+### 22.1 Stack Tecnológica
+
+* Linguagem: **Kotlin**
+* Plataforma: **Android**
+* UI: **Jetpack Compose**
+* Arquitetura: **MVVM + Clean Architecture**
+* Persistência local: **Room (SQLite)**
+* Programação assíncrona: **Coroutines / Flow**
+* Injeção de dependência: **Hilt (opcional)**
+
+---
+
+### 22.2 Estrutura de Pastas (Padrão Clean Architecture)
+
+```
+com.example.myapplication
+│
+├── data
+│   ├── local
+│   │   ├── dao
+│   │   ├── entity
+│   │   └── database
+│   ├── repository
+│   └── mapper
+│
+├── domain
+│   ├── model
+│   ├── repository
+│   ├── usecase
+│   └── validation
+│
+├── ui
+│   ├── screen
+│   ├── viewmodel
+│   └── common
+│
+└── util
+```
+
+---
+
+### 22.3 Camada Domain
+
+Responsável pelas regras de negócio e validações.
+
+* Não depende de frameworks Android
+* Contém:
+
+  * Models de domínio
+  * Interfaces de repositório
+  * UseCases
+  * Validators (ex: CPF, e-mail, regras funcionais)
+
+Exemplo de responsabilidade:
+
+* Garantir que apenas instrutores ativos registrem aulas
+
+---
+
+### 22.4 Camada Data
+
+Responsável pelo acesso e persistência dos dados.
+
+* Implementa interfaces definidas no Domain
+* Contém:
+
+  * Entities (Room)
+  * DAOs
+  * Repositories
+  * Mappers (Entity ↔ Model)
+
+Boas práticas:
+
+* Nenhuma regra de negócio complexa
+* Tratamento de erros centralizado
+
+---
+
+### 22.5 Camada UI
+
+Responsável pela apresentação e interação com o usuário.
+
+* Jetpack Compose
+* Observação de estados via StateFlow
+* ViewModels desacoplados da camada de dados
+
+Fluxo padrão:
+UI → ViewModel → UseCase → Repository
+
+---
+
+### 22.6 ViewModel
+
+* Responsável pelo estado da tela
+* Não contém lógica de persistência
+* Comunica-se apenas com UseCases
+
+Boas práticas:
+
+* Um ViewModel por tela
+* Estados imutáveis
+* Tratamento explícito de loading e erro
+
+---
+
+### 22.7 Padrões de Código
+
+* Nomes claros e semânticos
+* Funções pequenas e objetivas
+* Uso de sealed classes para estados
+* Logs centralizados
+* Comentários apenas quando necessários
+
+---
+
+### 22.8 Versionamento e Controle de Código
+
+* Versionamento semântico (MAJOR.MINOR.PATCH)
+* Commits pequenos e descritivos
+* Histórico preservado para auditoria
+
+---
+
+### 22.9 Testes Técnicos
+
+* Testes unitários no Domain
+* Testes de Repository
+* Mock de dependências
+* Validação automática de regras de negócio
+
+---
+
+### 22.10 Boas Práticas Institucionais
+
+* Código legível para manutenção por terceiros
+* Padronização para troca de equipes
+* Preparação para auditorias técnicas
+* Evitar dependências desnecessárias
+
+---
+
+---
+
+## 23. Manual do Usuário (Padrão Administrativo)
+
+Este manual tem como objetivo orientar usuários finais do **App Meu Instrutor**, utilizando linguagem clara, administrativa e acessível, conforme padrões adotados por órgãos públicos.
+
+---
+
+### 23.1 Perfis de Usuário
+
+O sistema possui os seguintes perfis:
+
+* **Administrador**: responsável pela gestão geral do sistema
+* **Instrutor**: responsável pelo registro de aulas e avaliações
+* **Aluno**: consulta informações próprias
+* **Auditor/Gestor**: acesso a relatórios e registros de auditoria
+
+Cada perfil possui permissões específicas, garantindo segurança e controle.
+
+---
+
+### 23.2 Acesso ao Sistema
+
+1. Abrir o aplicativo **App Meu Instrutor**
+2. Informar login e senha
+3. Selecionar o perfil (quando aplicável)
+4. Acessar o menu principal
+
+Em caso de credenciais inválidas, o sistema exibirá mensagem orientativa.
+
+---
+
+### 23.3 Tela Inicial
+
+Na tela inicial, o usuário visualizará:
+
+* Menu principal
+* Atalhos para funções mais utilizadas
+* Informações resumidas conforme o perfil
+
+---
+
+### 23.4 Funcionalidades do Administrador
+
+* Cadastrar, editar e inativar usuários
+* Gerenciar instrutores e alunos
+* Consultar relatórios gerenciais
+* Acompanhar registros de auditoria
+
+---
+
+### 23.5 Funcionalidades do Instrutor
+
+* Consultar turmas e aulas
+* Registrar aulas ministradas
+* Controlar frequência de alunos
+* Registrar avaliações
+
+O sistema impede o registro de aulas por instrutores inativos.
+
+---
+
+### 23.6 Funcionalidades do Aluno
+
+* Consultar aulas
+* Consultar frequência
+* Consultar avaliações
+
+O aluno possui acesso apenas às suas próprias informações.
+
+---
+
+### 23.7 Relatórios
+
+Usuários autorizados podem acessar:
+
+* Relatório de instrutores
+* Relatório de aulas
+* Relatório de desempenho
+* Relatório de auditoria
+
+Os relatórios auxiliam na gestão e fiscalização.
+
+---
+
+### 23.8 Mensagens e Validações
+
+O sistema apresenta mensagens claras para:
+
+* Erros de preenchimento
+* Ações não permitidas
+* Confirmações de sucesso
+
+Essas mensagens visam orientar o usuário e reduzir falhas operacionais.
+
+---
+
+### 23.9 Boas Práticas de Uso
+
+* Não compartilhar credenciais
+* Encerrar sessão após o uso
+* Conferir dados antes de salvar
+* Comunicar inconsistências à administração
+
+---
+
+### 23.10 Suporte ao Usuário
+
+Em caso de dúvidas ou problemas:
+
+* Entrar em contato com o administrador do sistema
+* Registrar ocorrência conforme normas internas da instituição
+
+---
+
+**Versão do Documento:** 1.5
+**Atualizacao:** 22/07/2026
+**Classificação:** Manual do Usuário – Padrão Administrativo
+**Status:** Prototipo em desenvolvimento - nao homologado para uso institucional

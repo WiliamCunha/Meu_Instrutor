@@ -1,15 +1,31 @@
+# IDE
 *.iml
-.gradle
+/.idea/
+
+# Configuracao local do Android e Gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.gradle/
+/.kotlin/
+
+# Artefatos de build e analise local
+**/build/
+/captures/
+/.externalNativeBuild/
+/.cxx/
+
+# Ferramentas locais
+/.opencode/
+/graphify-out/
+
+# Segredos e material de assinatura
+/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Sistema operacional
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties

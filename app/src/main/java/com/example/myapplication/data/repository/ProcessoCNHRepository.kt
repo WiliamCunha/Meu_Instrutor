@@ -1,62 +1,76 @@
 package com.example.myapplication.data.repository
 
-import com.example.myapplication.data.local.dao.InstrutorDao
 import com.example.myapplication.data.local.dao.ProcessoCNHDao
-import com.example.myapplication.data.local.entity.InstrutorEntity
+import com.example.myapplication.data.local.entity.EtapaProcessoCNH
 import com.example.myapplication.data.local.entity.ProcessoCNHEntity
 import com.example.myapplication.data.local.entity.StatusProcessoCNH
-import com.example.myapplication.data.local.entity.TipoProcessoCNH
 import kotlinx.coroutines.flow.Flow
 
-/**
- * TIPO: Repository
- * FINALIDADE: Centralizar regras de acesso aos dados CNH
- */
 class ProcessoCNHRepository(
-    private val instrutorDao: InstrutorDao,
     private val processoCNHDao: ProcessoCNHDao
 ) {
 
-    /* ================= INSTRUTORES ================= */
+    /* ================= CREATE ================= */
 
-    fun listarInstrutoresAtivos(): Flow<List<InstrutorEntity>> {
-        return instrutorDao.listarAtivos()
-    }
-
-    /* ================= PROCESSOS ================= */
-
-    suspend fun criarProcesso(
-        clienteId: Long,
-        instrutorId: Long,
-        tipoProcesso: TipoProcessoCNH,
-        categoriaAtual: String?,
-        categoriaDesejada: String?
-    ) {
-        val processo = ProcessoCNHEntity(
-            clienteId = clienteId,
-            instrutorId = instrutorId,
-            tipoProcesso = tipoProcesso,
-            categoriaAtual = categoriaAtual,
-            categoriaDesejada = categoriaDesejada
-        )
+    suspend fun criarProcesso(processo: ProcessoCNHEntity) {
         processoCNHDao.inserir(processo)
     }
+
+    /* ================= READ ================= */
 
     fun listarPorCliente(clienteId: Long): Flow<List<ProcessoCNHEntity>> {
         return processoCNHDao.listarPorCliente(clienteId)
     }
 
-    fun listarTodos(): Flow<List<ProcessoCNHEntity>> {
-        return processoCNHDao.listarTodos()
-    }
+    /* ================= STATUS ================= */
 
-    suspend fun atualizarStatusProcesso(
-        processoId: Long,
-        novoStatus: StatusProcessoCNH
-    ) {
+    suspend fun marcarComoConcluido(processoId: Long) {
         processoCNHDao.atualizarStatus(
             processoId = processoId,
-            novoStatus = novoStatus
+            novoStatus = StatusProcessoCNH.CONCLUIDO
+        )
+    }
+
+    suspend fun marcarComoCancelado(processoId: Long) {
+        processoCNHDao.atualizarStatus(
+            processoId = processoId,
+            novoStatus = StatusProcessoCNH.CANCELADO
+        )
+    }
+
+    /* ================= ETAPA ================= */
+
+    suspend fun avancarEtapa(
+        processo: ProcessoCNHEntity,
+        responsavel: String,
+        auditoriaRepository: AuditoriaProcessoRepository
+    ) {
+        val etapaAnterior = processo.etapa
+
+        val proximaEtapa = when (etapaAnterior) {
+            EtapaProcessoCNH.CRIADO -> EtapaProcessoCNH.DOCUMENTACAO
+            EtapaProcessoCNH.DOCUMENTACAO -> EtapaProcessoCNH.EXAMES
+            EtapaProcessoCNH.EXAMES -> EtapaProcessoCNH.AULAS_PROVAS
+            EtapaProcessoCNH.AULAS_PROVAS -> EtapaProcessoCNH.CONCLUIDO
+            EtapaProcessoCNH.CONCLUIDO,
+            EtapaProcessoCNH.CANCELADO -> etapaAnterior
+        }
+
+        // Evita avanço inválido
+        if (etapaAnterior == proximaEtapa) return
+
+        // Atualiza etapa
+        processoCNHDao.atualizarEtapa(
+            processoId = processo.id,
+            novaEtapa = proximaEtapa
+        )
+
+        // Registra auditoria
+        auditoriaRepository.registrarAvancoEtapa(
+            processoId = processo.id,
+            etapaAnterior = etapaAnterior.name,
+            etapaNova = proximaEtapa.name,
+            responsavel = responsavel
         )
     }
 }

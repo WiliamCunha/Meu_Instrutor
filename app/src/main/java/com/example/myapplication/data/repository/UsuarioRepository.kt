@@ -8,11 +8,26 @@ class UsuarioRepository(
     private val usuarioDao: UsuarioDao
 ) {
 
+    fun listarTodos(): Flow<List<UsuarioEntity>> =
+        usuarioDao.listarTodos()
+
+    suspend fun buscarPorEmail(email: String): UsuarioEntity? {
+        return usuarioDao.buscarPorEmail(email)
+    }
+
     suspend fun inserir(usuario: UsuarioEntity) {
         usuarioDao.inserir(usuario)
     }
 
-    fun listarTodos(): Flow<List<UsuarioEntity>> {
-        return usuarioDao.listarTodos()
+    suspend fun atualizar(usuario: UsuarioEntity) {
+        usuarioDao.atualizar(usuario)
     }
+
+    suspend fun excluir(usuario: UsuarioEntity) {
+        usuarioDao.excluir(usuario)
+    }
+    suspend fun contarUsuarios(): Int {
+        return usuarioDao.contarUsuarios()
+    }
+
 }

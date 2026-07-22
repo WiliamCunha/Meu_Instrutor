@@ -1,9 +1,16 @@
 package com.example.myapplication.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "clientes")
+@Entity(
+    tableName = "clientes",
+    indices = [
+        Index(value = ["cpf"], unique = true),
+        Index(value = ["email"], unique = true)
+    ]
+)
 data class ClienteEntity(
 
     @PrimaryKey(autoGenerate = true)
@@ -13,5 +20,9 @@ data class ClienteEntity(
 
     val cpf: String,
 
-    val tipoProcesso: TipoProcessoCNH
+    val email: String,
+
+    val telefone: String,
+
+    val tipo: String = "CLIENTE"
 )

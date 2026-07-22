@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.example.myapplication.ui.screen
 
 import androidx.compose.foundation.clickable
@@ -12,22 +14,56 @@ import com.example.myapplication.data.local.entity.InstrutorEntity
 import com.example.myapplication.data.local.entity.TipoProcessoCNH
 import com.example.myapplication.ui.viewmodel.ProcessoCNHViewModel
 
-/**
- * TIPO: Composable Screen
- * FINALIDADE: Selecionar instrutor e criar processo CNH
- */
+/* ===================================================== */
+/* FUNÇÃO AUXILIAR                                       */
+/* ===================================================== */
+
+private fun categoriaValida(
+    atual: String,
+    desejada: String
+): Boolean {
+
+    val ordem = listOf("A", "B", "C", "D", "E")
+
+    val atualNormalizada = atual.trim().uppercase()
+    val desejadaNormalizada = desejada.trim().uppercase()
+
+    val indexAtual = ordem.indexOf(atualNormalizada)
+    val indexDesejada = ordem.indexOf(desejadaNormalizada)
+
+    if (indexAtual == -1 || indexDesejada == -1) return false
+
+    // Apenas progressão (não existe rebaixamento formal)
+    return indexDesejada > indexAtual
+}
+
+/* ===================================================== */
+/* TELA PRINCIPAL                                       */
+/* ===================================================== */
+
 @Composable
 fun EscolhaInstrutorScreen(
     clienteId: Long,
     instrutores: List<InstrutorEntity>,
-    tipoProcesso: TipoProcessoCNH,
     viewModel: ProcessoCNHViewModel,
     onConfirmar: () -> Unit
 ) {
 
-    var instrutorSelecionado by remember {
-        mutableStateOf<InstrutorEntity?>(null)
+    var instrutorSelecionado by remember { mutableStateOf<InstrutorEntity?>(null) }
+    var tipoProcesso by remember { mutableStateOf(TipoProcessoCNH.PRIMEIRA_HABILITACAO) }
+    var expanded by remember { mutableStateOf(false) }
+
+    var categoriaAtual by remember { mutableStateOf("") }
+    var categoriaDesejada by remember { mutableStateOf("") }
+
+    val exigeCategorias = when (tipoProcesso) {
+        TipoProcessoCNH.ADICAO_CATEGORIA,
+        TipoProcessoCNH.MUDANCA_CATEGORIA -> true
+        else -> false
     }
+
+    val categoriasValidas =
+        !exigeCategorias || categoriaValida(categoriaAtual, categoriaDesejada)
 
     Column(
         modifier = Modifier
@@ -42,20 +78,18 @@ fun EscolhaInstrutorScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        /* =============================
-           LISTA DE INSTRUTORES
-           ============================= */
-        LazyColumn(
-            modifier = Modifier.weight(1f)
-        ) {
-            items(instrutores) { instrutor ->
+        /* ================= LISTA DE INSTRUTORES ================= */
+
+        LazyColumn {
+            items(
+                items = instrutores,
+                key = { it.id }
+            ) { instrutor ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
-                        .clickable {
-                            instrutorSelecionado = instrutor
-                        },
+                        .clickable { instrutorSelecionado = instrutor },
                     colors = CardDefaults.cardColors(
                         containerColor =
                             if (instrutorSelecionado?.id == instrutor.id)
@@ -66,8 +100,7 @@ fun EscolhaInstrutorScreen(
                 ) {
                     Text(
                         text = instrutor.nome,
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.bodyLarge
+                        modifier = Modifier.padding(16.dp)
                     )
                 }
             }
@@ -75,26 +108,100 @@ fun EscolhaInstrutorScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        /* =============================
-           BOTÃO CONFIRMAR
-           ============================= */
+        /* ================= TIPO DE PROCESSO ================= */
+
+        Text("Tipo de Processo")
+
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = { expanded = !expanded }
+        ) {
+
+            OutlinedTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .menuAnchor(),
+                readOnly = true,
+                value = tipoProcesso.label,
+                onValueChange = {},
+                label = { Text("Tipo de CNH") },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded)
+                }
+            )
+
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                TipoProcessoCNH.todas().forEach { tipo ->
+                    DropdownMenuItem(
+                        text = { Text(tipo.label) },
+                        onClick = {
+                            tipoProcesso = tipo
+                            categoriaAtual = ""
+                            categoriaDesejada = ""
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+
+        /* ================= CATEGORIAS ================= */
+
+        if (exigeCategorias) {
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            OutlinedTextField(
+                value = categoriaAtual,
+                onValueChange = { categoriaAtual = it },
+                label = { Text("Categoria atual (A–E)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            OutlinedTextField(
+                value = categoriaDesejada,
+                onValueChange = { categoriaDesejada = it },
+                label = { Text("Categoria desejada (A–E)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (categoriaAtual.isNotBlank() && categoriaDesejada.isNotBlank() && !categoriasValidas) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Combinação de categorias inválida",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        /* ================= CONFIRMAR ================= */
+
         Button(
-            modifier = Modifier.fillMaxWidth(),
-            enabled = instrutorSelecionado != null,
             onClick = {
                 instrutorSelecionado?.let { instrutor ->
-
                     viewModel.criarProcesso(
                         clienteId = clienteId,
                         instrutorId = instrutor.id,
-                        tipoProcesso = tipoProcesso
+                        tipoProcesso = tipoProcesso,
+                        categoriaAtual = if (exigeCategorias) categoriaAtual.trim().uppercase() else null,
+                        categoriaDesejada = if (exigeCategorias) categoriaDesejada.trim().uppercase() else null
                     )
-
                     onConfirmar()
                 }
-            }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = instrutorSelecionado != null
         ) {
-            Text("Confirmar")
+            Text("Confirmar Processo")
         }
+
     }
 }
