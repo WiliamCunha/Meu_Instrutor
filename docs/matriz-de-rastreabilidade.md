@@ -37,6 +37,7 @@
 | REP-007 | `CONTRIBUTING.md` | Revisao documental | `CONTRIBUTING.md` | Concluido |
 | REP-008 | `CHANGELOG.md` | Revisao documental | `CHANGELOG.md` | Concluido |
 | REP-009 | `docs/adr/ADR-001-separacao-mvp-e-escopo-ampliado.md` | Revisao documental | ADR-001 | Concluido |
+| REP-010 | Commit `0937a37` e tag `baseline-auditado-20260722` | `compileDebugKotlin` | Historico Git local | Concluido |
 | DOC-015 | `docs/doumentacao.txt` | Revisao documental | `docs/doumentacao.txt` | Concluido |
 
 ## Build e dependencias

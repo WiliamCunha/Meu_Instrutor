@@ -49,7 +49,7 @@
 - [x] **REP-007 [P2]** Criar `CONTRIBUTING.md` com padrões de código e fluxo de contribuição. Evidência: `CONTRIBUTING.md`, criado em 22/07/2026.
 - [x] **REP-008 [P2]** Criar `CHANGELOG.md` e convenção de versões. Evidência: `CHANGELOG.md`, criado em 22/07/2026.
 - [x] **REP-009 [P2]** Registrar decisões relevantes em `docs/adr/`. Evidência: `docs/adr/ADR-001-separacao-mvp-e-escopo-ampliado.md`, criada em 22/07/2026.
-- [ ] **REP-010 [P1]** Criar tag/commit identificando o baseline auditado.
+- [x] **REP-010 [P1]** Criar tag/commit identificando o baseline auditado. Evidência: commit `0937a37` e tag local `baseline-auditado-20260722`, criados em 22/07/2026.
 
 ## 2. Identidade e configuração do aplicativo
 
@@ -508,6 +508,7 @@
 | REP-007 | Wiliam Thiago Braz Da Cunha | Concluído | 22/07/2026 | 22/07/2026 | REP-004, REP-005 | `CONTRIBUTING.md` | Padroes de codigo, seguranca, validacao e pull requests documentados. |
 | REP-008 | Wiliam Thiago Braz Da Cunha | Concluído | 22/07/2026 | 22/07/2026 | REP-006 | `CHANGELOG.md` | Convencao de versoes e alteracoes pendentes de release documentadas. |
 | REP-009 | Wiliam Thiago Braz Da Cunha | Concluído | 22/07/2026 | 22/07/2026 | GOV-005, GOV-006 | `docs/adr/ADR-001-separacao-mvp-e-escopo-ampliado.md` | Decisao de limitar o desenvolvimento imediato ao MVP seguro. |
+| REP-010 | Wiliam Thiago Braz Da Cunha | Concluído | 22/07/2026 | 22/07/2026 | REP-001, REP-002 | Commit `0937a37`, tag `baseline-auditado-20260722` | Baseline compilado com sucesso; integracao depende de pull request revisada. |
 | Ex.: BUILD-001 | A definir | Não iniciado | — | — | GOV-005 | — | Alinhar KSP/Kotlin |
 
 Estados permitidos: `Não iniciado`, `Pronto`, `Em andamento`, `Em revisão`, `Bloqueado`, `Concluído`.
